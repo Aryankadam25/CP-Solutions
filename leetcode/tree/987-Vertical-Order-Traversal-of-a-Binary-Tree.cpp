@@ -12,6 +12,7 @@
 class Solution {
 public:
     vector<vector<int>> verticalTraversal(TreeNode* root) {
+        if(root==NULL) return {};
         queue<pair<TreeNode*,pair<int,int>>> q;
         map<int,map<int,multiset<int>>>mpp;
         q.push({root,{0,0}});
@@ -29,7 +30,7 @@ public:
             }
         }
         vector<vector<int>>ans;
-        for(auto it:mpp){
+        for(const auto &it:mpp){
             vector<int>level;
             for(auto it2:it.second){
                 level.insert(level.end(),it2.second.begin(),it2.second.end());
